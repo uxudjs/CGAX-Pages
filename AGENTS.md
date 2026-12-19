@@ -9,11 +9,11 @@ The sibling `../BestCfCdn` project consumes CfGfwAX subscriptions configured thr
 - `admin/index.html` contains the main single-file HTML/CSS/JavaScript interface. The other files under `admin/` are static preview fixtures for Worker endpoints.
 - `login/`, `noADMIN/`, and `noKV/` contain standalone state pages. Preserve their existing case-sensitive paths.
 - `data/` and `vendor/` contain pinned upstream assets. Record reviewed replacements and source revisions in `VENDORED.md`.
-- `.github/workflows/static.yml` publishes the repository root to GitHub Pages on pushes to `main`.
+- `.github/workflows/static.yml` runs the Node tests, then deploys only the files listed in `scripts/stage-pages.mjs` to GitHub Pages on pushes to `main`.
 
 ## Build, Test, and Development Commands
 
-There is no package manager or build step; files are deployed as committed.
+Node.js 24 runs the tests and stages static assets without installing dependencies. The deployment preserves original file bytes.
 
 ```powershell
 npx --yes serve@14 . --listen 8000
